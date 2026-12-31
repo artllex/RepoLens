@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "RepoLens",
+  "version": "0.3.0",
+  "description": "Color GitHub topics and explore repositories in collapsible groups on user profiles.",
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "repolens@artllex.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["storage"],
+  "content_scripts": [{
+    "matches": ["https://github.com/*"],
+    "exclude_globs": ["https://github.com/*/*"],
+    "js": ["profile.js", "domains.js", "rules.js", "github.js", "lucide.js", "library.js", "config.js", "transfer.js", "tree.js", "view.js"],
+    "css": ["view.css"],
+    "run_at": "document_idle"
+  }]
+}
