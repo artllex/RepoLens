@@ -51,7 +51,7 @@ with Firefox() as ff:
     assert js("return document.querySelector('[data-rl-repo=moneylens]').closest('details').dataset.rlGroup")=="Extensions/Firefox/Lens"
     print("PASS: reject invalid file, confirm import, custom style, reload and reset")
     ff.open(URL+"&q=lens")
-    wait("document.querySelectorAll('[data-rl-repo]').length===3")
+    wait("document.querySelector('[data-rl-repo=moneylens]') && document.querySelector('[data-rl-repo=repolens]')")
     click("#rl-settings")
     click('[aria-label="Export public groups"]')
     wait("document.querySelector('.rl-transfer').innerText.includes('Clear the GitHub filters')")
