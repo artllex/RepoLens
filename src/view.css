@@ -37,7 +37,7 @@
 #rl-toolbar,.rl-brand,.rl-actions,.rl-tabs,.rl-button,.rl-footer {display:flex;align-items:center}
 #rl-toolbar {gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .rl-brand {gap:7px;letter-spacing:-.3px;font-size:16px}
-#rl-root .rl-brand svg {color:var(--rl-accent);width:22px;height:22px;stroke-width:2.2}
+#rl-root .rl-brand .rl-logo {width:24px;height:24px;object-fit:contain}
 .rl-total {font-size:12px;color:var(--rl-muted)}
 .rl-actions {gap:2px;margin-left:auto}
 .rl-tabs {border:1px solid var(--rl-line);border-radius:8px;background:var(--rl-soft);padding:0;gap:0}

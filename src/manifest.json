@@ -3,7 +3,8 @@
   "name": "RepoLens",
   "version": "0.3.0",
   "description": "Color GitHub topics and explore repositories in collapsible groups on user profiles.",
-  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "icons": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png", "64": "icon-64.png", "96": "icon-96.png", "128": "icon-128.png", "256": "icon-256.png" },
+  "web_accessible_resources": [{"resources":["icon-48.png"],"matches":["https://github.com/*"]}],
   "browser_specific_settings": {
     "gecko": {
       "id": "repolens@artllex.local",

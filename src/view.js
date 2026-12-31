@@ -5,7 +5,6 @@
   const library = globalThis.repoLensLibrary;
   const config = globalThis.repoLensConfig;
   const icons = {
-    logo: "M16.5 16.5 22 22 M18.5 10.5A8 8 0 1 1 2.5 10.5A8 8 0 1 1 18.5 10.5 M7.5 8.5h6 M7.5 12.5h3",
     list: "M8 5h13 M8 12h13 M8 19h13 M3 5h.2 M3 12h.2 M3 19h.2",
     folders: "M3 5h7l2 3h9v12H3Z M6 2h6l2 3h6",
     folder: "M2 5h8l2 3h10v12H2Z",
@@ -75,7 +74,10 @@
     const bar = el("div");
     bar.id = "rl-toolbar";
     const brand = el("strong", "rl-brand");
-    brand.append(icon("logo"), "RepoLens");
+    const logo = el("img", "rl-logo");
+    logo.alt = "";
+    logo.src = browser.runtime.getURL("icon-48.png");
+    brand.append(logo, "RepoLens");
     const count = el("span", "rl-total");
     const tabs = el("div", "rl-tabs");
     const groupButton = button("folders", "Group repositories", () => switchMode(true), "Groups");
