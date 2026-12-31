@@ -1,4 +1,4 @@
-# RepoLens
+# <img src="src/icon-128.png" width="48" height="48" alt="" align="absmiddle"> RepoLens
 
 Browse a GitHub user's repositories as a collapsible tree in Firefox. Switch between **Groups** and GitHub's original **List** without leaving the profile.
 
