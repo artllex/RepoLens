@@ -26,3 +26,5 @@ Click a group’s **icon** to change it, or its **name** to expand it. Your chan
 Clear the filters on your profile and click **Load more** until all pages are loaded. Open the **sliders** next to the repository count and select **Export JSON**. Review the public repository names and group paths, then save the file as `.repolens.json` in the root of your `username/username` repository on its default branch.
 
 Visitors with RepoLens see your groups automatically. [Example file](https://github.com/artllex/artllex/blob/main/.repolens.json) · [Import, privacy and build instructions](docs/guide.md)
+
+**artllex - Arkadiusz Pajda** · [GitHub](https://github.com/artllex) · [LinkedIn](https://www.linkedin.com/in/arkadiusz-pajda)
