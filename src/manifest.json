@@ -9,9 +9,10 @@
     "gecko": {
       "id": "repolens@artllex.local",
       "strict_min_version": "140.0",
-      "data_collection_permissions": { "required": ["none"] }
+      "data_collection_permissions": { "required": ["browsingActivity"] }
     }
   },
+  "incognito": "not_allowed",
   "permissions": ["storage"],
   "content_scripts": [{
     "matches": ["https://github.com/*"],

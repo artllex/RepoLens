@@ -1,46 +1,28 @@
 # <img src="src/icon-128.png" width="48" height="48" alt="" align="absmiddle"> RepoLens
 
-Browse a GitHub user's repositories as a collapsible tree in Firefox. Switch between **Groups** and GitHub's original **List** without leaving the profile.
+Turn a GitHub profile’s repository list into a tree of projects in Firefox. Start with the profile owner’s layout or let RepoLens group repositories by topic.
 
-![RepoLens showing nested Firefox extension groups on a public GitHub profile](docs/profile.png)
+[Try the example profile](https://github.com/artllex?tab=repositories) · [Firefox 140+](https://github.com/artllex/RepoLens/releases/latest) · [MIT](LICENSE)
 
-## Explore and organize
+![RepoLens on the public artllex profile with Extensions → Firefox → Lens expanded](docs/profile.png)
 
-- Group repositories by GitHub topics or use a profile owner's published layout.
-- Move a repository into a custom group up to four levels deep. Pick icons from the searchable Lucide catalog.
-- Keep your own choices across visits. Use **Use default** to restore automatic grouping.
-- Load up to ten pages at a time. Stop and resume large lists with **Load more**.
+## Set up your groups
 
-## Share a layout
+1. Open a GitHub user’s **Repositories** tab and select **Groups**. Choose **List** to switch back.
+2. Click the **folder with an arrow** on the right of a repository. Pick a group or enter a path like `Extensions/Firefox/Lens` to create nested groups.
+3. Click **Move**. To undo, reopen the same menu and choose **Use default**.
 
-Open the sliders button on the Repositories tab. **Export JSON** requires an unfiltered, fully loaded list. It includes only repositories explicitly marked public and their group paths. Check the names before sharing. Publish the file as `.repolens.json` in the root of your GitHub profile repository (`username/username`) on its default branch.
+Click a group’s **icon** to change it, or its **name** to expand it. Your changes stay in Firefox. GitHub repositories and topics stay untouched.
 
-```json
-{
-  "version": 1,
-  "owner": "example",
-  "groups": {
-    "Extensions/Firefox": {
-      "icon": "globe",
-      "color": "green",
-      "repositories": ["ExampleExtension"]
-    }
-  }
-}
-```
+<details>
+<summary>See the group picker</summary>
 
-[Live example](https://github.com/artllex/artllex/blob/main/.repolens.json) · [Try it on GitHub](https://github.com/artllex?tab=repositories)
+![The Move dialog with Lens selected under Extensions and Firefox](docs/groups.png)
 
-Manual moves take precedence over local imports, followed by published assignments, archived status, topics and Other. Use **Remove import** to return to the owner's layout. Imports are limited to 512 KiB and 1,000 groups. Each repository can appear only once.
+</details>
 
-## Privacy
+## Share your layout
 
-Settings stay in Firefox local extension storage. RepoLens reads the GitHub repository list and requests additional pages using your existing GitHub session. For profiles with a repository list it requests the public layout from raw.githubusercontent.com using the profile login, without cookies or a referrer. No analytics, account tokens or separate backend are required. RepoLens never changes GitHub repositories or uploads settings.
+Clear the filters on your profile and click **Load more** until all pages are loaded. Open the **sliders** next to the repository count and select **Export JSON**. Review the public repository names and group paths, then save the file as `.repolens.json` in the root of your `username/username` repository on its default branch.
 
-## Build and test
-
-Use Firefox 140 or newer and Python 3.10 or newer. Run `python build.py` from the repository root. In Firefox open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `dist/RepoLens-generic.xpi`. Reload a GitHub user's Repositories tab.
-
-The build packages the files in `src/` directly, without transpilation or a network connection. The bundled Lucide icon data can optionally be regenerated with `python import_icons.py`. See the [Lucide license](src/Lucide-LICENSE.txt).
-
-Run `node --test tests/*.test.js` with Node.js 22+ for unit tests. Run `python -B tests/pages.py` to simulate pagination and rate limiting. The Firefox integration tests use a temporary profile. Set FIREFOX_BIN if Firefox is outside the default Windows location. The public profile and transfer tests require network access.
+Visitors with RepoLens see your groups automatically. [Example file](https://github.com/artllex/artllex/blob/main/.repolens.json) · [Import, privacy and build instructions](docs/guide.md)
