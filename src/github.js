@@ -73,9 +73,9 @@
       if (!response.ok) throw new Error("page");
       const html = await response.text();
       if (signal.aborted) return;
-      const template = document.createElement("template");
-      template.innerHTML = html;
-      const list = template.content.querySelector(listSelector);
+      // Extract plain data from a detached document. Never attach its nodes to GitHub.
+      const page = new DOMParser().parseFromString(html, "text/html");
+      const list = page.querySelector(listSelector);
       return list && extract(list, ownerOf(base), url);
   }
   function paint(list) {
