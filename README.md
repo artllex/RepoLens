@@ -27,4 +27,4 @@ Clear the filters on your profile and click **Load more** until all pages are lo
 
 Visitors with RepoLens see your groups automatically. [Example file](https://github.com/artllex/artllex/blob/main/.repolens.json) · [Import, privacy and build instructions](docs/guide.md)
 
-**artllex - Arkadiusz Pajda** · [GitHub](https://github.com/artllex) · [LinkedIn](https://www.linkedin.com/in/arkadiusz-pajda)
+**artllex – Arkadiusz Pajda** · [GitHub](https://github.com/artllex) · [LinkedIn](https://www.linkedin.com/in/arkadiusz-pajda)
